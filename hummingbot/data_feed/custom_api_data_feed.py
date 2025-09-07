@@ -39,7 +39,7 @@ class CustomAPIDataFeed(NetworkBase):
 
     def _http_client(self) -> aiohttp.ClientSession:
         if self._shared_client is None:
-            self._shared_client = aiohttp.ClientSession()
+            self._shared_client = aiohttp.ClientSession(trust_env=True)
         return self._shared_client
 
     async def check_network(self) -> NetworkStatus:

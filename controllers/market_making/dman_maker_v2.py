@@ -1,7 +1,7 @@
 from decimal import Decimal
 from typing import List, Optional
 
-import pandas_ta as ta  # noqa: F401
+import pandas_ta_classic as ta  # noqa: F401
 from pydantic import Field, field_validator
 
 from hummingbot.core.data_type.common import TradeType

@@ -1,6 +1,6 @@
 from typing import List
 
-import pandas_ta as ta  # noqa: F401
+import pandas_ta_classic as ta  # noqa: F401
 from pydantic import Field, field_validator
 from pydantic_core.core_schema import ValidationInfo
 

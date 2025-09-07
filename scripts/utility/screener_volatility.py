@@ -1,5 +1,5 @@
 import pandas as pd
-import pandas_ta as ta  # noqa: F401
+import pandas_ta_classic as ta  # noqa: F401
 
 from hummingbot.client.ui.interface_utils import format_df_for_printout
 from hummingbot.connector.connector_base import ConnectorBase, Dict

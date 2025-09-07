@@ -94,5 +94,8 @@ coverage.xml
 /**/.injective_cookie
 
 .env
+.envrc
 
 **/.claude/settings.local.json
+
+gateway-files/*

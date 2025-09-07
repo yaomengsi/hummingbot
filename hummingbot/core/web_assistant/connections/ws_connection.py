@@ -1,4 +1,5 @@
 import asyncio
+import os
 import time
 from json import JSONDecodeError
 from typing import Any, Dict, Mapping, Optional
@@ -41,6 +42,7 @@ class WSConnection:
             headers=ws_headers,
             autoping=False,
             heartbeat=ping_timeout,
+            proxy=os.getenv("HTTP_PROXY"),
             max_msg_size=max_msg_size,
         )
         self._message_timeout = message_timeout

@@ -2,7 +2,7 @@ import logging
 from decimal import Decimal
 from typing import Dict, List
 
-import pandas_ta as ta  # noqa: F401
+import pandas_ta_classic as ta  # noqa: F401
 
 from hummingbot.connector.connector_base import ConnectorBase
 from hummingbot.core.data_type.common import OrderType, PriceType, TradeType

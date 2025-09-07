@@ -4,7 +4,7 @@ from decimal import Decimal
 from typing import Dict, List, Set
 
 import pandas as pd
-import pandas_ta as ta  # noqa: F401
+import pandas_ta_classic as ta  # noqa: F401
 
 from hummingbot import data_path
 from hummingbot.connector.connector_base import ConnectorBase

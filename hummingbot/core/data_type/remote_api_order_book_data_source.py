@@ -53,7 +53,7 @@ class RemoteAPIOrderBookDataSource(OrderBookTrackerDataSource):
 
     async def get_client_session(self) -> aiohttp.ClientSession:
         if self._client_session is None:
-            self._client_session = aiohttp.ClientSession()
+            self._client_session = aiohttp.ClientSession(trust_env=True)
         return self._client_session
 
     async def get_tracking_pairs(self) -> Dict[str, OrderBookTrackerEntry]:
