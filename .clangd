@@ -1,0 +1,5 @@
+CompileFlags:
+    Add: [
+        "-I/home/m/.pyenv/versions/3.12.10/include/python3.12/", 
+    ]
+    Remove: [-index-store-path, -MMD, -MT, -MF] 

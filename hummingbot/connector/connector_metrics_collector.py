@@ -107,7 +107,7 @@ class TradeVolumeMetricCollector(MetricsCollector):
         inactivity_time = timestamp - self._last_process_tick_timestamp
         if inactivity_time >= self._activation_interval:
             self._last_process_tick_timestamp = timestamp
-            self.trigger_metrics_collection_process()
+            # self.trigger_metrics_collection_process()
 
     def trigger_metrics_collection_process(self):
         events_to_process = self._collected_events

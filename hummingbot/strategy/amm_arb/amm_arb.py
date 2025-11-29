@@ -9,6 +9,7 @@ import pandas as pd
 from hummingbot.client.performance import PerformanceMetrics
 from hummingbot.client.settings import AllConnectorSettings
 from hummingbot.connector.connector_base import ConnectorBase
+from hummingbot.connector.exchange_py_base import ExchangePyBase
 from hummingbot.core.clock import Clock
 from hummingbot.core.data_type.limit_order import LimitOrder
 from hummingbot.core.data_type.market_order import MarketOrder
@@ -227,6 +228,7 @@ class AmmArbStrategy(StrategyPyBase):
             return
         await self.apply_slippage_buffers(profitable_arb_proposals)
         self.apply_budget_constraint(profitable_arb_proposals)
+        # TODO:
         await self.execute_arb_proposals(profitable_arb_proposals)
 
     async def apply_slippage_buffers(self, arb_proposals: List[ArbProposal]):
@@ -256,7 +258,7 @@ class AmmArbStrategy(StrategyPyBase):
         """
         for arb_proposal in arb_proposals:
             for arb_side in (arb_proposal.first_side, arb_proposal.second_side):
-                market = arb_side.market_info.market
+                market: ExchangePyBase = arb_side.market_info.market
                 token = arb_side.market_info.quote_asset if arb_side.is_buy else arb_side.market_info.base_asset
                 balance = market.get_available_balance(token)
                 required = arb_side.amount * arb_side.order_price if arb_side.is_buy else arb_side.amount

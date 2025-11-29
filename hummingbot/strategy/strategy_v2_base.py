@@ -333,6 +333,7 @@ class StrategyV2Base(ScriptStrategyBase):
             self._pub = None
 
     def on_tick(self):
+        # IMPORTANT:
         self.update_executors_info()
         self.update_controllers_configs()
         if self.market_data_provider.ready and not self._is_stop_triggered:
